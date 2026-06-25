@@ -1,0 +1,41 @@
+create table momo_account (
+account_id int primary key,
+name VARCHAR(50) not null,
+phone_number varchar(15) not null unique,
+balance int
+);
+
+CREATE TABLE momopay (
+payment_id INT PRIMARY KEY,
+account_id INT NOT NULL,
+amount INT
+recipient VARCHAR(20)
+FOREIGN KEY (account_id) REFERENCES momo_account(account_id)
+);
+
+INSERT INTO momo_account (account_id,name, phone_number, balance) VALUES
+(1, 'Jessica','0736535300', 50000),
+(2, 'Ganza',   '078234567', 30000),
+(3, 'Charlie', '078000000', 75000),
+(4, 'Keza',    '0781234567', 20000),
+(5, 'Brian',   '0790876545', 15000);
+
+
+INSERT INTO momopay (payment_id, account_id, amount,recipient) VALUES
+(1, 1, 5000,  'Simba'),
+(2, 1, 2000,  'MTN Shop'),
+(3, 2, 10000, 'Irembo'),
+(4, 3, 3000,  'Airtel'),
+(5, 4, 1500,  'Sawa citi');
+
+
+SELECT
+    momo_account.account_id,
+    momo_account.name  AS account_name,
+    momo_account.phone_number,
+    COUNT(momopay.payment_id) AS total_payments
+FROM momo_account
+    LEFT JOIN momopay ON momo_account.account_id = momopay.account_id
+GROUP BY momo_account.account_id, momo_account.name, momo_account.phone_number
+ORDER BY total_payments DESC;
+
